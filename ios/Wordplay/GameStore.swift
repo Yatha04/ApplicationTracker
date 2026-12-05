@@ -61,10 +61,13 @@ final class GameStore {
         words = (bundled + downloaded).filter { seen.insert($0.w.lowercased()).inserted }
     }
 
+    /// Encodes on the main thread (fast) and writes on a background queue, so taps never wait on the disk.
+    private let diskQueue = DispatchQueue(label: "wordplay.save", qos: .utility)
+
     private func save() {
-        if let data = try? Self.encoder.encode(progress) {
-            try? data.write(to: Self.progressURL, options: .atomic)
-        }
+        guard let data = try? Self.encoder.encode(progress) else { return }
+        let url = Self.progressURL
+        diskQueue.async { try? data.write(to: url, options: .atomic) }
     }
 
     private func saveDownloaded() {

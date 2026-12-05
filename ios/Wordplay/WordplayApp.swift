@@ -9,14 +9,20 @@ struct WordplayApp: App {
         WindowGroup {
             HomeView()
                 .environment(store)
+                .overlay {
+                    if store.levelUp != nil && !Motion.reduced {
+                        ConfettiView().ignoresSafeArea()
+                    }
+                }
                 .overlay(alignment: .top) {
                     if let level = store.levelUp {
                         LevelUpBanner(level: level)
                             .transition(.move(edge: .top).combined(with: .opacity))
                             .task {
-                                try? await Task.sleep(for: .seconds(3))
+                                try? await Task.sleep(for: .seconds(3.2))
                                 store.levelUp = nil
                             }
+                            .onTapGesture { store.levelUp = nil }
                     }
                 }
                 .animation(.spring(duration: 0.4), value: store.levelUp)

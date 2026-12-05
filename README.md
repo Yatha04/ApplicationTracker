@@ -12,6 +12,16 @@ Vocabulary games for iPhone: a native SwiftUI app with five games, levels that u
 | Letter by letter | Guess the word from its definition one letter at a time. 6 wrong letters and it's revealed. |
 | Flashcards | Flip a card, then mark "I knew it" or "Still learning". |
 
+## Feel
+
+- Every button and tile springs when pressed, and haptics confirm taps, right answers and mistakes.
+- On iOS 18 a game zooms open out of its home-screen tile.
+- Quiz questions slide in, and a right answer moves on by itself.
+- Scramble tiles fly between the rows, and a solved word bounces green.
+- Flashcards flip in 3D. Swipe right if you knew it and left if not, with the next card peeking from behind.
+- Confetti marks a new personal best and a level-up.
+- With iOS Reduce Motion on, movement becomes short fades.
+
 ## How progress works
 
 - Every word has 0–5 mastery dots. A right answer adds a dot and a wrong one removes two. Flashcards and match mistakes remove only one.
