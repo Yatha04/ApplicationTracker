@@ -1,0 +1,87 @@
+# Wordplay
+
+Vocabulary games for iPhone: a native SwiftUI app with five games, levels that unlock as you master words, and an optional Cloudflare Worker that writes new word packs and backs up your progress.
+
+## Games
+
+| Game | How it plays |
+|---|---|
+| Definition quiz | 10 questions, alternating "what does this word mean?" and "which word means…?" |
+| Scramble | Rebuild the word from shuffled letter tiles, using its definition as the clue. Hints cost half a point. |
+| Synonym match | Pair 5 words with their synonyms against the clock. Each mistake adds 5 seconds. |
+| Letter by letter | Guess the word from its definition one letter at a time. 6 wrong letters and it's revealed. |
+| Flashcards | Flip a card, then mark "I knew it" or "Still learning". |
+
+## How progress works
+
+- Every word has 0–5 mastery dots. A right answer adds a dot and a wrong one removes two. Flashcards and match mistakes remove only one.
+- A word with 4 or more dots counts as **mastered**.
+- Master **70%** of a level's words to unlock the next level. Games favour the current level and words you haven't mastered.
+- Levels 1–3 (146 words) ship inside the app and work fully offline.
+- Level 4 and up come from the word server. When you're 40% through a level, the app asks the Worker for the next pack. The Worker has Claude write ~30 new, harder words that don't repeat anything you already have, then caches them. Each level is generated only once.
+- With a server set up, progress syncs on launch, a few seconds after you play, and when the app goes to the background. Two copies merge by keeping the best of each, so nothing earned is lost.
+
+## Install on your iPhone (Mac + free Apple ID)
+
+You need a Mac with Xcode 16 or later and an iPhone running iOS 17 or later.
+
+1. Install XcodeGen and generate the project:
+   ```sh
+   brew install xcodegen
+   cd ios
+   xcodegen
+   open Wordplay.xcodeproj
+   ```
+2. In Xcode, select the **Wordplay** target, open **Signing & Capabilities**, and choose your Personal Team (sign in with your Apple ID under Xcode ▸ Settings ▸ Accounts). If Xcode says the bundle ID is taken, change `com.example.wordplay` to something unique, like `com.yourname.wordplay`.
+3. Plug in your iPhone. On the phone, turn on **Settings ▸ Privacy & Security ▸ Developer Mode** (it restarts the phone).
+4. Pick your iPhone as the run destination and press **Run** (⌘R).
+5. The first time, trust the developer on the phone: **Settings ▸ General ▸ VPN & Device Management**.
+
+With a free Apple ID the app expires after **7 days**. Plug in and press Run again to renew it. Your progress is kept as long as you don't delete the app, and it's also on the Worker if you set one up.
+
+## Set up the word server (Cloudflare Worker)
+
+Optional, but needed for levels beyond 3 and for backup. Cloudflare's free plan is enough.
+
+```sh
+cd worker
+npm install
+npx wrangler login
+npx wrangler kv namespace create WORDPLAY     # paste the printed id into wrangler.toml
+npx wrangler secret put APP_TOKEN             # make up a long random string, e.g. from: openssl rand -hex 24
+npx wrangler secret put ANTHROPIC_API_KEY     # an Anthropic API key, from console.anthropic.com
+npx wrangler deploy
+```
+
+`deploy` prints your Worker's address, such as `https://wordplay.yourname.workers.dev`. In the app, open **Settings** (gear icon), enter that address and the same APP_TOKEN, then tap **Sync now**.
+
+Endpoints, all requiring `Authorization: Bearer <APP_TOKEN>` except the first:
+
+| Method and path | Does |
+|---|---|
+| `GET /` | Health check |
+| `GET /progress` | Returns saved progress, or `null` |
+| `PUT /progress` | Saves progress |
+| `POST /pack` `{level, known}` | Returns the word pack for a level, generating it with Claude the first time |
+
+Word packs are generated with `claude-opus-5-5` at low effort, with server-side refusal fallback turned on. Each pack is one request and is cached in KV, so the cost is a few cents per level.
+
+## Project layout
+
+```
+ios/
+  project.yml                 XcodeGen spec (generates Wordplay.xcodeproj)
+  Wordplay/
+    WordplayApp.swift         app entry, sync on launch/background, level-up banner
+    Models.swift              Word, PlayerProgress (with merge), Game
+    GameStore.swift           word picking, mastery, levels, downloads, sync
+    Theme.swift               colours, letter tiles, buttons, shared game frame
+    HomeView.swift            word of the day, level card, game grid
+    Games/                    the five games
+    WordListView.swift        searchable list of unlocked words
+    SettingsView.swift        server address and token, sync, reset
+    Resources/words.json      built-in levels 1–3
+worker/
+  src/index.ts                the word server
+  wrangler.toml               Worker config (KV binding)
+```

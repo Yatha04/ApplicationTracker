@@ -1,0 +1,15 @@
+name = "wordplay"
+main = "src/index.ts"
+compatibility_date = "2026-11-01"
+compatibility_flags = ["nodejs_compat"]
+
+# Stores your progress and every generated word pack.
+# Create it with:  npx wrangler kv namespace create WORDPLAY
+# then paste the id it prints here.
+[[kv_namespaces]]
+binding = "WORDPLAY"
+id = "PASTE_KV_NAMESPACE_ID_HERE"
+
+# Secrets (never put these in this file):
+#   npx wrangler secret put APP_TOKEN          # any long random string; the app sends it
+#   npx wrangler secret put ANTHROPIC_API_KEY  # used to write new word packs

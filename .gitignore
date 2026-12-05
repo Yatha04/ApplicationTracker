@@ -1,0 +1,9 @@
+.DS_Store
+# Xcode (the project is generated from ios/project.yml)
+ios/*.xcodeproj/
+xcuserdata/
+DerivedData/
+# Worker
+worker/node_modules/
+worker/.wrangler/
+worker/.dev.vars

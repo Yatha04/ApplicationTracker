@@ -1,0 +1,1316 @@
+[
+ {
+  "w": "abate",
+  "d": "to become less intense or widespread",
+  "s": [
+   "subside",
+   "lessen"
+  ],
+  "level": 1
+ },
+ {
+  "w": "aberration",
+  "d": "a departure from what is normal or expected",
+  "s": [
+   "anomaly",
+   "deviation"
+  ],
+  "level": 2
+ },
+ {
+  "w": "abstruse",
+  "d": "difficult to understand; obscure",
+  "s": [
+   "recondite",
+   "impenetrable"
+  ],
+  "level": 3
+ },
+ {
+  "w": "acumen",
+  "d": "the ability to make good judgments and quick decisions",
+  "s": [
+   "shrewdness",
+   "insight"
+  ],
+  "level": 2
+ },
+ {
+  "w": "admonish",
+  "d": "to warn or reprimand someone firmly",
+  "s": [
+   "reprimand",
+   "caution"
+  ],
+  "level": 1
+ },
+ {
+  "w": "affable",
+  "d": "friendly, good-natured, and easy to talk to",
+  "s": [
+   "amiable",
+   "genial"
+  ],
+  "level": 1
+ },
+ {
+  "w": "alacrity",
+  "d": "brisk and cheerful readiness",
+  "s": [
+   "eagerness",
+   "willingness"
+  ],
+  "level": 2
+ },
+ {
+  "w": "ameliorate",
+  "d": "to make something bad or unsatisfactory better",
+  "s": [
+   "improve",
+   "better"
+  ],
+  "level": 2
+ },
+ {
+  "w": "anachronism",
+  "d": "something out of place in the time period shown",
+  "s": [
+   "misplacement",
+   "archaism"
+  ],
+  "level": 2
+ },
+ {
+  "w": "antipathy",
+  "d": "a deep-seated feeling of dislike",
+  "s": [
+   "aversion",
+   "hostility"
+  ],
+  "level": 2
+ },
+ {
+  "w": "apathy",
+  "d": "lack of interest, enthusiasm, or concern",
+  "s": [
+   "indifference",
+   "lethargy"
+  ],
+  "level": 1
+ },
+ {
+  "w": "arduous",
+  "d": "involving great effort; difficult and tiring",
+  "s": [
+   "strenuous",
+   "grueling"
+  ],
+  "level": 1
+ },
+ {
+  "w": "assiduous",
+  "d": "showing great care and perseverance",
+  "s": [
+   "industrious",
+   "painstaking"
+  ],
+  "level": 3
+ },
+ {
+  "w": "audacious",
+  "d": "showing a willingness to take bold risks",
+  "s": [
+   "daring",
+   "bold"
+  ],
+  "level": 1
+ },
+ {
+  "w": "austere",
+  "d": "severe or strict; plain and without decoration",
+  "s": [
+   "stern",
+   "spartan"
+  ],
+  "level": 1
+ },
+ {
+  "w": "banal",
+  "d": "so lacking in originality as to be boring",
+  "s": [
+   "trite",
+   "hackneyed"
+  ],
+  "level": 1
+ },
+ {
+  "w": "belligerent",
+  "d": "hostile and aggressive",
+  "s": [
+   "combative",
+   "pugnacious"
+  ],
+  "level": 2
+ },
+ {
+  "w": "benevolent",
+  "d": "well-meaning and kindly",
+  "s": [
+   "kind",
+   "charitable"
+  ],
+  "level": 1
+ },
+ {
+  "w": "bombastic",
+  "d": "high-sounding but with little meaning",
+  "s": [
+   "pompous",
+   "grandiloquent"
+  ],
+  "level": 3
+ },
+ {
+  "w": "brevity",
+  "d": "concise and exact use of words",
+  "s": [
+   "conciseness",
+   "shortness"
+  ],
+  "level": 1
+ },
+ {
+  "w": "cacophony",
+  "d": "a harsh, discordant mixture of sounds",
+  "s": [
+   "din",
+   "racket"
+  ],
+  "level": 2
+ },
+ {
+  "w": "cajole",
+  "d": "to persuade someone by flattery or coaxing",
+  "s": [
+   "coax",
+   "wheedle"
+  ],
+  "level": 2
+ },
+ {
+  "w": "candor",
+  "d": "the quality of being open and honest",
+  "s": [
+   "frankness",
+   "openness"
+  ],
+  "level": 1
+ },
+ {
+  "w": "capricious",
+  "d": "given to sudden changes of mood or behavior",
+  "s": [
+   "fickle",
+   "impulsive"
+  ],
+  "level": 2
+ },
+ {
+  "w": "castigate",
+  "d": "to reprimand someone severely",
+  "s": [
+   "chastise",
+   "berate"
+  ],
+  "level": 3
+ },
+ {
+  "w": "catalyst",
+  "d": "something that causes or speeds up significant change",
+  "s": [
+   "stimulus",
+   "spark"
+  ],
+  "level": 1
+ },
+ {
+  "w": "caustic",
+  "d": "sarcastic in a scathing and bitter way",
+  "s": [
+   "scathing",
+   "acerbic"
+  ],
+  "level": 2
+ },
+ {
+  "w": "circumspect",
+  "d": "wary and unwilling to take risks",
+  "s": [
+   "guarded",
+   "prudent"
+  ],
+  "level": 3
+ },
+ {
+  "w": "cogent",
+  "d": "clear, logical, and convincing",
+  "s": [
+   "compelling",
+   "persuasive"
+  ],
+  "level": 2
+ },
+ {
+  "w": "complacent",
+  "d": "smugly satisfied and unaware of danger",
+  "s": [
+   "smug",
+   "self-satisfied"
+  ],
+  "level": 1
+ },
+ {
+  "w": "conundrum",
+  "d": "a confusing and difficult problem",
+  "s": [
+   "puzzle",
+   "riddle"
+  ],
+  "level": 1
+ },
+ {
+  "w": "corroborate",
+  "d": "to confirm or give support to a statement",
+  "s": [
+   "confirm",
+   "verify"
+  ],
+  "level": 1
+ },
+ {
+  "w": "credulous",
+  "d": "too ready to believe things",
+  "s": [
+   "gullible",
+   "naive"
+  ],
+  "level": 2
+ },
+ {
+  "w": "cursory",
+  "d": "hasty and therefore not thorough",
+  "s": [
+   "hasty",
+   "superficial"
+  ],
+  "level": 2
+ },
+ {
+  "w": "dearth",
+  "d": "a scarcity or lack of something",
+  "s": [
+   "lack",
+   "shortage"
+  ],
+  "level": 2
+ },
+ {
+  "w": "deference",
+  "d": "polite submission and respect",
+  "s": [
+   "respect",
+   "regard"
+  ],
+  "level": 2
+ },
+ {
+  "w": "deleterious",
+  "d": "causing harm or damage",
+  "s": [
+   "harmful",
+   "detrimental"
+  ],
+  "level": 3
+ },
+ {
+  "w": "diatribe",
+  "d": "a forceful and bitter verbal attack",
+  "s": [
+   "tirade",
+   "harangue"
+  ],
+  "level": 3
+ },
+ {
+  "w": "didactic",
+  "d": "intended to teach, often in a preachy way",
+  "s": [
+   "instructive",
+   "preachy"
+  ],
+  "level": 2
+ },
+ {
+  "w": "diffident",
+  "d": "modest or shy from a lack of self-confidence",
+  "s": [
+   "timid",
+   "bashful"
+  ],
+  "level": 2
+ },
+ {
+  "w": "diligent",
+  "d": "having or showing care and effort in one's work",
+  "s": [
+   "conscientious",
+   "thorough"
+  ],
+  "level": 1
+ },
+ {
+  "w": "disparage",
+  "d": "to regard or represent as being of little worth",
+  "s": [
+   "belittle",
+   "denigrate"
+  ],
+  "level": 2
+ },
+ {
+  "w": "dogmatic",
+  "d": "asserting opinions as undeniably true",
+  "s": [
+   "opinionated",
+   "doctrinaire"
+  ],
+  "level": 2
+ },
+ {
+  "w": "ebullient",
+  "d": "cheerful and full of energy",
+  "s": [
+   "exuberant",
+   "buoyant"
+  ],
+  "level": 3
+ },
+ {
+  "w": "eclectic",
+  "d": "drawing from a diverse range of sources",
+  "s": [
+   "diverse",
+   "varied"
+  ],
+  "level": 1
+ },
+ {
+  "w": "efficacy",
+  "d": "the ability to produce a desired result",
+  "s": [
+   "effectiveness",
+   "potency"
+  ],
+  "level": 2
+ },
+ {
+  "w": "egregious",
+  "d": "outstandingly bad; shocking",
+  "s": [
+   "flagrant",
+   "glaring"
+  ],
+  "level": 2
+ },
+ {
+  "w": "elucidate",
+  "d": "to make something clear; to explain",
+  "s": [
+   "clarify",
+   "explain"
+  ],
+  "level": 2
+ },
+ {
+  "w": "eloquent",
+  "d": "fluent or persuasive in speaking or writing",
+  "s": [
+   "articulate",
+   "expressive"
+  ],
+  "level": 1
+ },
+ {
+  "w": "embellish",
+  "d": "to make more attractive by adding details",
+  "s": [
+   "adorn",
+   "decorate"
+  ],
+  "level": 1
+ },
+ {
+  "w": "enervate",
+  "d": "to cause someone to feel drained of energy",
+  "s": [
+   "exhaust",
+   "weaken"
+  ],
+  "level": 3
+ },
+ {
+  "w": "ephemeral",
+  "d": "lasting for a very short time",
+  "s": [
+   "fleeting",
+   "short-lived"
+  ],
+  "level": 1
+ },
+ {
+  "w": "equanimity",
+  "d": "mental calmness, especially in a difficult situation",
+  "s": [
+   "composure",
+   "calm"
+  ],
+  "level": 3
+ },
+ {
+  "w": "equivocal",
+  "d": "open to more than one interpretation",
+  "s": [
+   "ambiguous",
+   "vague"
+  ],
+  "level": 2
+ },
+ {
+  "w": "erudite",
+  "d": "having or showing great knowledge or learning",
+  "s": [
+   "learned",
+   "scholarly"
+  ],
+  "level": 3
+ },
+ {
+  "w": "esoteric",
+  "d": "understood by only a small, specialized group",
+  "s": [
+   "obscure",
+   "arcane"
+  ],
+  "level": 2
+ },
+ {
+  "w": "exacerbate",
+  "d": "to make a problem or bad situation worse",
+  "s": [
+   "aggravate",
+   "worsen"
+  ],
+  "level": 2
+ },
+ {
+  "w": "exculpate",
+  "d": "to show or declare that someone is not guilty",
+  "s": [
+   "absolve",
+   "acquit"
+  ],
+  "level": 3
+ },
+ {
+  "w": "expedient",
+  "d": "convenient and practical, though possibly improper",
+  "s": [
+   "advantageous",
+   "politic"
+  ],
+  "level": 3
+ },
+ {
+  "w": "extol",
+  "d": "to praise enthusiastically",
+  "s": [
+   "acclaim",
+   "laud"
+  ],
+  "level": 3
+ },
+ {
+  "w": "facetious",
+  "d": "treating serious issues with inappropriate humor",
+  "s": [
+   "flippant",
+   "glib"
+  ],
+  "level": 3
+ },
+ {
+  "w": "fastidious",
+  "d": "very attentive to accuracy and detail; hard to please",
+  "s": [
+   "exacting",
+   "particular"
+  ],
+  "level": 3
+ },
+ {
+  "w": "fervent",
+  "d": "having or displaying passionate intensity",
+  "s": [
+   "ardent",
+   "impassioned"
+  ],
+  "level": 2
+ },
+ {
+  "w": "fortuitous",
+  "d": "happening by chance, often luckily",
+  "s": [
+   "lucky",
+   "serendipitous"
+  ],
+  "level": 2
+ },
+ {
+  "w": "frugal",
+  "d": "sparing or economical with money or food",
+  "s": [
+   "thrifty",
+   "economical"
+  ],
+  "level": 1
+ },
+ {
+  "w": "garrulous",
+  "d": "excessively talkative, especially about trivial things",
+  "s": [
+   "loquacious",
+   "chatty"
+  ],
+  "level": 3
+ },
+ {
+  "w": "gregarious",
+  "d": "fond of company; sociable",
+  "s": [
+   "sociable",
+   "outgoing"
+  ],
+  "level": 1
+ },
+ {
+  "w": "harbinger",
+  "d": "a person or thing that signals what is to come",
+  "s": [
+   "herald",
+   "omen"
+  ],
+  "level": 2
+ },
+ {
+  "w": "hubris",
+  "d": "excessive pride or self-confidence",
+  "s": [
+   "arrogance",
+   "conceit"
+  ],
+  "level": 1
+ },
+ {
+  "w": "iconoclast",
+  "d": "a person who attacks cherished beliefs",
+  "s": [
+   "rebel",
+   "dissenter"
+  ],
+  "level": 3
+ },
+ {
+  "w": "idiosyncrasy",
+  "d": "a peculiar habit or way of behaving",
+  "s": [
+   "quirk",
+   "peculiarity"
+  ],
+  "level": 2
+ },
+ {
+  "w": "impetuous",
+  "d": "acting quickly without thought or care",
+  "s": [
+   "rash",
+   "hasty"
+  ],
+  "level": 2
+ },
+ {
+  "w": "incisive",
+  "d": "intelligently analytical and clear-thinking",
+  "s": [
+   "penetrating",
+   "sharp"
+  ],
+  "level": 3
+ },
+ {
+  "w": "indolent",
+  "d": "wanting to avoid activity or exertion",
+  "s": [
+   "lazy",
+   "slothful"
+  ],
+  "level": 3
+ },
+ {
+  "w": "ineffable",
+  "d": "too great or extreme to be expressed in words",
+  "s": [
+   "indescribable",
+   "inexpressible"
+  ],
+  "level": 3
+ },
+ {
+  "w": "inexorable",
+  "d": "impossible to stop or prevent",
+  "s": [
+   "relentless",
+   "unstoppable"
+  ],
+  "level": 3
+ },
+ {
+  "w": "ingenuous",
+  "d": "innocent and unsuspecting",
+  "s": [
+   "guileless",
+   "artless"
+  ],
+  "level": 3
+ },
+ {
+  "w": "innocuous",
+  "d": "not harmful or offensive",
+  "s": [
+   "harmless",
+   "inoffensive"
+  ],
+  "level": 2
+ },
+ {
+  "w": "insipid",
+  "d": "lacking flavor, vigor, or interest",
+  "s": [
+   "bland",
+   "dull"
+  ],
+  "level": 2
+ },
+ {
+  "w": "intransigent",
+  "d": "unwilling to change one's views or agree",
+  "s": [
+   "uncompromising",
+   "inflexible"
+  ],
+  "level": 3
+ },
+ {
+  "w": "inveterate",
+  "d": "having a long-standing habit unlikely to change",
+  "s": [
+   "habitual",
+   "confirmed"
+  ],
+  "level": 3
+ },
+ {
+  "w": "jubilant",
+  "d": "feeling or expressing great joy",
+  "s": [
+   "elated",
+   "exultant"
+  ],
+  "level": 1
+ },
+ {
+  "w": "judicious",
+  "d": "having or showing good judgment",
+  "s": [
+   "wise",
+   "sensible"
+  ],
+  "level": 3
+ },
+ {
+  "w": "laconic",
+  "d": "using very few words",
+  "s": [
+   "terse",
+   "curt"
+  ],
+  "level": 3
+ },
+ {
+  "w": "lethargic",
+  "d": "sluggish and lacking energy",
+  "s": [
+   "sluggish",
+   "listless"
+  ],
+  "level": 3
+ },
+ {
+  "w": "lucid",
+  "d": "expressed clearly; easy to understand",
+  "s": [
+   "clear",
+   "coherent"
+  ],
+  "level": 1
+ },
+ {
+  "w": "magnanimous",
+  "d": "generous or forgiving, especially toward a rival",
+  "s": [
+   "generous",
+   "big-hearted"
+  ],
+  "level": 3
+ },
+ {
+  "w": "malleable",
+  "d": "easily influenced or shaped",
+  "s": [
+   "pliable",
+   "adaptable"
+  ],
+  "level": 2
+ },
+ {
+  "w": "meticulous",
+  "d": "showing great attention to detail",
+  "s": [
+   "precise",
+   "careful"
+  ],
+  "level": 1
+ },
+ {
+  "w": "mitigate",
+  "d": "to make something less severe or painful",
+  "s": [
+   "alleviate",
+   "ease"
+  ],
+  "level": 2
+ },
+ {
+  "w": "mollify",
+  "d": "to calm or soothe someone's anger",
+  "s": [
+   "placate",
+   "appease"
+  ],
+  "level": 3
+ },
+ {
+  "w": "morose",
+  "d": "sullen and ill-tempered; gloomy",
+  "s": [
+   "sullen",
+   "glum"
+  ],
+  "level": 2
+ },
+ {
+  "w": "mundane",
+  "d": "lacking interest or excitement; ordinary",
+  "s": [
+   "ordinary",
+   "humdrum"
+  ],
+  "level": 1
+ },
+ {
+  "w": "nefarious",
+  "d": "wicked or criminal",
+  "s": [
+   "villainous",
+   "wicked"
+  ],
+  "level": 2
+ },
+ {
+  "w": "nonchalant",
+  "d": "feeling or appearing casually calm and relaxed",
+  "s": [
+   "casual",
+   "unconcerned"
+  ],
+  "level": 1
+ },
+ {
+  "w": "obdurate",
+  "d": "stubbornly refusing to change one's opinion",
+  "s": [
+   "stubborn",
+   "unyielding"
+  ],
+  "level": 3
+ },
+ {
+  "w": "obsequious",
+  "d": "excessively eager to please or obey",
+  "s": [
+   "servile",
+   "fawning"
+  ],
+  "level": 3
+ },
+ {
+  "w": "ostentatious",
+  "d": "designed to impress through showiness",
+  "s": [
+   "showy",
+   "flashy"
+  ],
+  "level": 2
+ },
+ {
+  "w": "paragon",
+  "d": "a person or thing regarded as a model of excellence",
+  "s": [
+   "exemplar",
+   "epitome"
+  ],
+  "level": 2
+ },
+ {
+  "w": "paucity",
+  "d": "the presence of something in only small quantities",
+  "s": [
+   "scantiness",
+   "sparsity"
+  ],
+  "level": 3
+ },
+ {
+  "w": "pedantic",
+  "d": "overly concerned with minor details or rules",
+  "s": [
+   "nitpicking",
+   "hair-splitting"
+  ],
+  "level": 3
+ },
+ {
+  "w": "perfunctory",
+  "d": "carried out with minimal effort or reflection",
+  "s": [
+   "half-hearted",
+   "routine"
+  ],
+  "level": 3
+ },
+ {
+  "w": "pernicious",
+  "d": "having a harmful effect, especially gradually",
+  "s": [
+   "insidious",
+   "destructive"
+  ],
+  "level": 3
+ },
+ {
+  "w": "perspicacious",
+  "d": "having a ready insight into things",
+  "s": [
+   "perceptive",
+   "astute"
+  ],
+  "level": 3
+ },
+ {
+  "w": "plethora",
+  "d": "a large or excessive amount of something",
+  "s": [
+   "abundance",
+   "glut"
+  ],
+  "level": 2
+ },
+ {
+  "w": "pragmatic",
+  "d": "dealing with things sensibly and realistically",
+  "s": [
+   "practical",
+   "realistic"
+  ],
+  "level": 1
+ },
+ {
+  "w": "precocious",
+  "d": "having developed abilities earlier than usual",
+  "s": [
+   "advanced",
+   "gifted"
+  ],
+  "level": 2
+ },
+ {
+  "w": "prodigal",
+  "d": "spending money or resources recklessly",
+  "s": [
+   "wasteful",
+   "extravagant"
+  ],
+  "level": 3
+ },
+ {
+  "w": "profound",
+  "d": "very great or intense; showing deep insight",
+  "s": [
+   "deep",
+   "weighty"
+  ],
+  "level": 1
+ },
+ {
+  "w": "prolific",
+  "d": "producing much fruit, work, or results",
+  "s": [
+   "productive",
+   "fruitful"
+  ],
+  "level": 1
+ },
+ {
+  "w": "propensity",
+  "d": "a natural tendency to behave in a certain way",
+  "s": [
+   "tendency",
+   "inclination"
+  ],
+  "level": 3
+ },
+ {
+  "w": "prosaic",
+  "d": "lacking imagination or poetic beauty; dull",
+  "s": [
+   "unimaginative",
+   "pedestrian"
+  ],
+  "level": 3
+ },
+ {
+  "w": "quandary",
+  "d": "a state of uncertainty over what to do",
+  "s": [
+   "dilemma",
+   "predicament"
+  ],
+  "level": 1
+ },
+ {
+  "w": "querulous",
+  "d": "complaining in a petulant or whining way",
+  "s": [
+   "peevish",
+   "whiny"
+  ],
+  "level": 3
+ },
+ {
+  "w": "quixotic",
+  "d": "exceedingly idealistic; unrealistic and impractical",
+  "s": [
+   "idealistic",
+   "romantic"
+  ],
+  "level": 3
+ },
+ {
+  "w": "rancor",
+  "d": "bitterness or resentfulness, especially long-lasting",
+  "s": [
+   "resentment",
+   "bitterness"
+  ],
+  "level": 2
+ },
+ {
+  "w": "recalcitrant",
+  "d": "having an obstinately uncooperative attitude",
+  "s": [
+   "defiant",
+   "unruly"
+  ],
+  "level": 3
+ },
+ {
+  "w": "reticent",
+  "d": "not revealing one's thoughts or feelings readily",
+  "s": [
+   "reserved",
+   "tight-lipped"
+  ],
+  "level": 2
+ },
+ {
+  "w": "reverent",
+  "d": "feeling or showing deep and solemn respect",
+  "s": [
+   "devout",
+   "respectful"
+  ],
+  "level": 2
+ },
+ {
+  "w": "sagacious",
+  "d": "having keen mental discernment and good judgment",
+  "s": [
+   "discerning",
+   "sage"
+  ],
+  "level": 3
+ },
+ {
+  "w": "salient",
+  "d": "most noticeable or important",
+  "s": [
+   "prominent",
+   "conspicuous"
+  ],
+  "level": 2
+ },
+ {
+  "w": "sanguine",
+  "d": "optimistic, especially in a difficult situation",
+  "s": [
+   "optimistic",
+   "hopeful"
+  ],
+  "level": 2
+ },
+ {
+  "w": "serendipity",
+  "d": "the occurrence of fortunate events by chance",
+  "s": [
+   "luck",
+   "fluke"
+  ],
+  "level": 1
+ },
+ {
+  "w": "soporific",
+  "d": "tending to induce drowsiness or sleep",
+  "s": [
+   "sleep-inducing",
+   "sedative"
+  ],
+  "level": 3
+ },
+ {
+  "w": "spurious",
+  "d": "not genuine, authentic, or true",
+  "s": [
+   "fake",
+   "bogus"
+  ],
+  "level": 2
+ },
+ {
+  "w": "stoic",
+  "d": "enduring pain or hardship without showing feelings",
+  "s": [
+   "impassive",
+   "unflappable"
+  ],
+  "level": 2
+ },
+ {
+  "w": "succinct",
+  "d": "briefly and clearly expressed",
+  "s": [
+   "concise",
+   "pithy"
+  ],
+  "level": 1
+ },
+ {
+  "w": "superfluous",
+  "d": "unnecessary, especially through being more than enough",
+  "s": [
+   "unneeded",
+   "excess"
+  ],
+  "level": 2
+ },
+ {
+  "w": "surreptitious",
+  "d": "kept secret because it would be disapproved of",
+  "s": [
+   "secret",
+   "stealthy"
+  ],
+  "level": 3
+ },
+ {
+  "w": "sycophant",
+  "d": "a person who flatters someone important to gain advantage",
+  "s": [
+   "flatterer",
+   "toady"
+  ],
+  "level": 3
+ },
+ {
+  "w": "taciturn",
+  "d": "reserved or uncommunicative in speech",
+  "s": [
+   "quiet",
+   "uncommunicative"
+  ],
+  "level": 3
+ },
+ {
+  "w": "tenacious",
+  "d": "tending to keep a firm hold; persistent",
+  "s": [
+   "persistent",
+   "determined"
+  ],
+  "level": 1
+ },
+ {
+  "w": "tenuous",
+  "d": "very weak or slight",
+  "s": [
+   "flimsy",
+   "shaky"
+  ],
+  "level": 2
+ },
+ {
+  "w": "trepidation",
+  "d": "a feeling of fear or agitation about what may happen",
+  "s": [
+   "apprehension",
+   "dread"
+  ],
+  "level": 2
+ },
+ {
+  "w": "ubiquitous",
+  "d": "present, appearing, or found everywhere",
+  "s": [
+   "omnipresent",
+   "pervasive"
+  ],
+  "level": 1
+ },
+ {
+  "w": "unequivocal",
+  "d": "leaving no doubt; unambiguous",
+  "s": [
+   "unambiguous",
+   "definite"
+  ],
+  "level": 3
+ },
+ {
+  "w": "vacillate",
+  "d": "to waver between different opinions or actions",
+  "s": [
+   "waver",
+   "dither"
+  ],
+  "level": 2
+ },
+ {
+  "w": "venerate",
+  "d": "to regard with great respect",
+  "s": [
+   "revere",
+   "honor"
+  ],
+  "level": 2
+ },
+ {
+  "w": "verbose",
+  "d": "using more words than needed",
+  "s": [
+   "wordy",
+   "long-winded"
+  ],
+  "level": 1
+ },
+ {
+  "w": "vex",
+  "d": "to make someone annoyed, frustrated, or worried",
+  "s": [
+   "annoy",
+   "irritate"
+  ],
+  "level": 1
+ },
+ {
+  "w": "vindicate",
+  "d": "to clear someone of blame or suspicion",
+  "s": [
+   "justify",
+   "clear"
+  ],
+  "level": 2
+ },
+ {
+  "w": "vivacious",
+  "d": "attractively lively and animated",
+  "s": [
+   "lively",
+   "spirited"
+  ],
+  "level": 2
+ },
+ {
+  "w": "voracious",
+  "d": "wanting or devouring great quantities",
+  "s": [
+   "insatiable",
+   "ravenous"
+  ],
+  "level": 2
+ },
+ {
+  "w": "wary",
+  "d": "feeling or showing caution about possible dangers",
+  "s": [
+   "cautious",
+   "leery"
+  ],
+  "level": 1
+ },
+ {
+  "w": "zealous",
+  "d": "having or showing great energy for a cause",
+  "s": [
+   "passionate",
+   "fanatical"
+  ],
+  "level": 2
+ },
+ {
+  "w": "zenith",
+  "d": "the time at which something is most powerful or successful",
+  "s": [
+   "peak",
+   "pinnacle"
+  ],
+  "level": 1
+ }
+]
