@@ -15,8 +15,8 @@ struct WordplayApp: App {
                     }
                 }
                 .overlay(alignment: .top) {
-                    if let level = store.levelUp {
-                        LevelUpBanner(level: level)
+                    if let up = store.levelUp {
+                        LevelUpBanner(levelUp: up)
                             .transition(.move(edge: .top).combined(with: .opacity))
                             .task {
                                 try? await Task.sleep(for: .seconds(3.2))
@@ -40,14 +40,17 @@ struct WordplayApp: App {
 }
 
 private struct LevelUpBanner: View {
-    let level: Int
+    let levelUp: LevelUp
+    private var level: Int { levelUp.level }
 
     var body: some View {
         HStack(spacing: 12) {
             TileView(letter: "\(level)", maxSize: 40).frame(width: 40)
             VStack(alignment: .leading, spacing: 2) {
-                Text("Level \(level) unlocked").font(.headline.weight(.heavy))
-                Text("New words are mixed into every game.").font(.subheadline).opacity(0.9)
+                Text(levelUp.track == .words ? "Level \(level) unlocked" : "Grammar level \(level) unlocked")
+                    .font(.headline.weight(.heavy))
+                Text(levelUp.track == .words ? "New words are mixed into every game." : "New rules are mixed into your grammar drills.")
+                    .font(.subheadline).opacity(0.9)
             }
             Spacer(minLength: 0)
         }

@@ -34,19 +34,20 @@ struct SettingsView: View {
             } header: {
                 Text("Word server")
             } footer: {
-                Text("Your Cloudflare Worker's address and the APP_TOKEN you set on it. With a server, new words are generated when you near the end of a level, and progress is backed up. Without one, the 3 built-in levels work fully offline.")
+                Text("Your Cloudflare Worker's address and the APP_TOKEN you set on it. With a server, new words and grammar questions are generated when you near the end of a level, and progress is backed up. Without one, the 3 built-in levels of each work fully offline.")
             }
 
             Section("Progress") {
-                LabeledContent("Level", value: "\(store.currentLevel)")
-                LabeledContent("Words unlocked", value: "\(store.available.count)")
-                LabeledContent("Words mastered", value: "\(store.masteredCount)")
+                LabeledContent("Vocabulary level", value: "\(store.currentLevel)")
+                LabeledContent("Words mastered", value: "\(store.masteredCount) of \(store.available.count)")
+                LabeledContent("Grammar level", value: "\(store.grammarLevel)")
+                LabeledContent("Grammar questions mastered", value: "\(store.grammarMasteredCount) of \(store.availableGrammar.count)")
                 LabeledContent("Day streak", value: "\(store.progress.streak)")
                 Button("Reset progress", role: .destructive) { confirmReset = true }
             }
 
             Section("How levels work") {
-                Text("A right answer adds a dot to a word and a wrong one takes dots away. A word with 4 of 5 dots counts as mastered. Master \(Int(GameStore.unlockShare * 100))% of a level to unlock the next. Games mix in older words you haven't mastered yet.")
+                Text("Vocabulary: a right answer adds a dot to a word and a wrong one takes dots away. A word with 4 of 5 dots counts as mastered. Grammar: a question is mastered after 2 right answers. On both tracks, master \(Int(GameStore.unlockShare * 100))% of a level to unlock the next, and practice mixes in older items you haven't mastered yet.")
                     .font(.subheadline)
             }
         }

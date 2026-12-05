@@ -1,5 +1,6 @@
 // Wordplay word server: a Cloudflare Worker that
 //   - writes a new word pack with Claude the first time the app asks for a level, then caches it in KV
+//   - does the same for grammar questions
 //   - stores the app's progress so it survives reinstalls
 // Every request except GET / needs `Authorization: Bearer <APP_TOKEN>`.
 
@@ -13,6 +14,8 @@ export interface Env {
 
 type PackWord = { w: string; d: string; s: string[] };
 type Pack = { level: number; words: PackWord[] };
+type GrammarEntry = { topic: string; kind: "blank" | "pick"; prompt: string; answer: string; wrong: string[]; why: string };
+type GrammarPack = { level: number; items: GrammarEntry[] };
 
 const PACK_SIZE = 30;
 const MIN_WORDS = 15;
@@ -35,6 +38,33 @@ const PACK_SCHEMA = {
     },
   },
   required: ["words"],
+  additionalProperties: false,
+} as const;
+
+const GRAMMAR_SIZE = 30;
+const GRAMMAR_MIN = 12;
+
+const GRAMMAR_SCHEMA = {
+  type: "object",
+  properties: {
+    items: {
+      type: "array",
+      items: {
+        type: "object",
+        properties: {
+          topic: { type: "string" },
+          kind: { type: "string", enum: ["blank", "pick"] },
+          prompt: { type: "string" },
+          answer: { type: "string" },
+          wrong: { type: "array", items: { type: "string" } },
+          why: { type: "string" },
+        },
+        required: ["topic", "kind", "prompt", "answer", "wrong", "why"],
+        additionalProperties: false,
+      },
+    },
+  },
+  required: ["items"],
   additionalProperties: false,
 } as const;
 
@@ -72,6 +102,18 @@ export default {
           ? body.known.filter((x): x is string => typeof x === "string").slice(0, 20_000)
           : [];
         return json(await getPack(env, level, known));
+      }
+
+      if (url.pathname === "/grammar" && req.method === "POST") {
+        const body = (await req.json()) as { level?: unknown; known?: unknown };
+        const level = body.level;
+        if (typeof level !== "number" || !Number.isInteger(level) || level < 1 || level > 500) {
+          return json({ error: "level must be a whole number from 1 to 500" }, 400);
+        }
+        const known = Array.isArray(body.known)
+          ? body.known.filter((x): x is string => typeof x === "string").slice(0, 5_000)
+          : [];
+        return json(await getGrammarPack(env, level, known));
       }
 
       return json({ error: "not found" }, 404);
@@ -161,4 +203,95 @@ ${[...exclude].sort().join(", ")}`;
   }
   if (out.length < MIN_WORDS) throw new Error(`only got ${out.length} usable words; try again`);
   return out;
+}
+
+// ---------- Grammar ----------
+
+async function getGrammarPack(env: Env, level: number, known: string[]): Promise<GrammarPack> {
+  const cached = await env.WORDPLAY.get<GrammarPack>(`grammar:${level}`, "json");
+  if (cached) return cached;
+
+  const index = (await env.WORDPLAY.get<string[]>("grammar-index", "json")) ?? [];
+  const seen = [...new Set([...index, ...known])];
+  const items = await generateGrammar(env, level, seen);
+
+  const pack: GrammarPack = { level, items };
+  await env.WORDPLAY.put(`grammar:${level}`, JSON.stringify(pack));
+  await env.WORDPLAY.put("grammar-index", JSON.stringify([...new Set([...index, ...items.map(correctSentence)])]));
+  return pack;
+}
+
+function grammarFocus(level: number): string {
+  if (level <= 5) {
+    return "advanced points that trip up careful writers: agreement with tricky subjects (collective nouns in American English, 'the number of', inverted sentences), pronoun case in compound phrases and after 'than', reflexive pronouns used wrongly, verb forms (sneaked/snuck avoided; past participles like 'had gone', 'had swum'), comma rules around introductory and nonessential phrases, apostrophes in joint and separate possession, hyphenating compound adjectives before a noun, and commonly confused words (complement/compliment, discreet/discrete, stationary/stationery, elicit/illicit, appraise/apprise)";
+  }
+  if (level <= 8) {
+    return "polished writing: reported speech and sequence of tenses, mixed conditionals, subjunctive in formal requests, ambiguous pronoun reference, faulty comparisons ('like that of'), mixed constructions ('the reason is because'), correlative conjunctions in parallel, restrictive and nonrestrictive clauses, colons, semicolons and dashes, and confused pairs used by educated writers (disinterested/uninterested, flout/flaunt, eminent/imminent, censor/censure)";
+  }
+  return "expert-level editing: subtle dangling and squinting modifiers, faulty parallelism in long sentences, agreement across long interrupting phrases, logical comparisons, precise word choice between near-synonyms with different meanings, and punctuation of complex sentences";
+}
+
+async function generateGrammar(env: Env, level: number, seen: string[]): Promise<GrammarEntry[]> {
+  const client = new Anthropic({ apiKey: env.ANTHROPIC_API_KEY });
+  const prompt = `You're writing level ${level} of a grammar course in a phone game. The player has finished three built-in levels: core rules (articles, tenses, its/it's), common mix-ups (affect/effect, who/whom, comma splices, apostrophes) and writing polish (dangling modifiers, parallel structure, subjunctive, which/that, colons and semicolons).
+
+Write ${GRAMMAR_SIZE + 8} multiple-choice questions focused on ${grammarFocus(level)}.
+
+Each question is one of two kinds:
+- "blank": "prompt" is one natural sentence containing exactly one "___" (three underscores). "answer" fills it correctly; "wrong" holds 1 to 3 plausible wrong fills.
+- "pick": "prompt" is exactly "Which sentence is correct?". "answer" is the correct sentence; "wrong" holds 1 or 2 versions with one error each.
+
+Rules:
+- Only test rules that major style guides (Chicago, AP, Merriam-Webster usage notes) agree on. Never test contested points: singular "they", split infinitives, ending a sentence with a preposition, "data is", "different than", "hopefully", serial commas, or starting a sentence with "and" or "but".
+- Exactly one option may be correct. No trick questions, and no answer that is correct in British but wrong in American English.
+- "topic": a short title-case name for the rule, such as "Pronoun case" or "Hyphenated adjectives". Reuse a topic name for questions on the same rule.
+- "why": one or two plain sentences (under 200 characters) explaining the rule, with a quick test the player can use next time when there is one.
+- Keep sentences under 20 words, about everyday life and work.
+- Don't test any of these sentences again, which the player already has:
+${seen.slice(-400).join("\n")}`;
+
+  const response = await client.beta.messages.create({
+    model: "claude-opus-5-5",
+    max_tokens: 16000,
+    betas: ["server-side-fallback-2026-07-01"],
+    fallbacks: "default",
+    output_config: { effort: "medium", format: { type: "json_schema", schema: GRAMMAR_SCHEMA } },
+    messages: [{ role: "user", content: prompt }],
+  });
+
+  if (response.stop_reason === "refusal") throw new Error("the question generator declined this request");
+  if (response.stop_reason === "max_tokens") throw new Error("the question generator ran out of room; try again");
+
+  const text = response.content.flatMap((b) => (b.type === "text" ? [b.text] : [])).join("");
+  const parsed = JSON.parse(text) as { items?: Partial<GrammarEntry>[] };
+
+  const seenSentences = new Set(seen.map((x) => x.toLowerCase()));
+  const out: GrammarEntry[] = [];
+  for (const item of parsed.items ?? []) {
+    const kind = item.kind === "blank" || item.kind === "pick" ? item.kind : null;
+    const topic = typeof item.topic === "string" ? item.topic.trim() : "";
+    const p = typeof item.prompt === "string" ? item.prompt.trim() : "";
+    const answer = typeof item.answer === "string" ? item.answer.trim() : "";
+    const why = typeof item.why === "string" ? item.why.trim() : "";
+    const wrong = Array.isArray(item.wrong)
+      ? [...new Set(item.wrong.filter((x): x is string => typeof x === "string").map((x) => x.trim()).filter(Boolean))]
+          .filter((x) => x !== answer)
+          .slice(0, 3)
+      : [];
+    if (!kind || !topic || !p || !answer || !why || wrong.length === 0) continue;
+    if (kind === "blank" && p.split("___").length !== 2) continue;
+    const entry: GrammarEntry = { topic, kind, prompt: p, answer, wrong, why };
+    const key = correctSentence(entry).toLowerCase();
+    if (seenSentences.has(key)) continue;
+    seenSentences.add(key);
+    out.push(entry);
+    if (out.length >= GRAMMAR_SIZE) break;
+  }
+  if (out.length < GRAMMAR_MIN) throw new Error(`only got ${out.length} usable questions; try again`);
+  return out;
+}
+
+/** The finished, correct sentence a question teaches; used to avoid repeats. */
+function correctSentence(e: GrammarEntry): string {
+  return e.kind === "blank" ? e.prompt.replace("___", e.answer) : e.answer;
 }

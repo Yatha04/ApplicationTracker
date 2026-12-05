@@ -1,0 +1,1300 @@
+[
+ {
+  "id": "g1-001",
+  "level": 1,
+  "topic": "Articles",
+  "kind": "blank",
+  "prompt": "She's ___ honest person.",
+  "answer": "an",
+  "wrong": [
+   "a"
+  ],
+  "why": "Use 'an' before a vowel sound. The h in 'honest' is silent, so the word starts with an 'o' sound."
+ },
+ {
+  "id": "g1-002",
+  "level": 1,
+  "topic": "Articles",
+  "kind": "blank",
+  "prompt": "He wants to be ___ university professor.",
+  "answer": "a",
+  "wrong": [
+   "an"
+  ],
+  "why": "'University' starts with a 'yoo' sound, which is a consonant sound, so it takes 'a'."
+ },
+ {
+  "id": "g1-003",
+  "level": 1,
+  "topic": "Articles",
+  "kind": "blank",
+  "prompt": "Could you pass me ___ salt, please?",
+  "answer": "the",
+  "wrong": [
+   "a",
+   "an"
+  ],
+  "why": "Use 'the' for a specific thing both people know about, like the salt on the table."
+ },
+ {
+  "id": "g1-004",
+  "level": 1,
+  "topic": "Articles",
+  "kind": "blank",
+  "prompt": "We saw ___ elephant at the zoo.",
+  "answer": "an",
+  "wrong": [
+   "a"
+  ],
+  "why": "'Elephant' starts with a vowel sound, so it takes 'an'."
+ },
+ {
+  "id": "g1-005",
+  "level": 1,
+  "topic": "Subject-verb agreement",
+  "kind": "blank",
+  "prompt": "My brother ___ in Chicago.",
+  "answer": "lives",
+  "wrong": [
+   "live"
+  ],
+  "why": "A singular subject (my brother) takes a verb ending in -s in the present tense."
+ },
+ {
+  "id": "g1-006",
+  "level": 1,
+  "topic": "Subject-verb agreement",
+  "kind": "blank",
+  "prompt": "The keys to the car ___ on the table.",
+  "answer": "are",
+  "wrong": [
+   "is"
+  ],
+  "why": "The subject is 'keys' (plural), not 'car'. Skip over the phrase in between to find it."
+ },
+ {
+  "id": "g1-007",
+  "level": 1,
+  "topic": "Subject-verb agreement",
+  "kind": "blank",
+  "prompt": "Everyone ___ invited to the party.",
+  "answer": "is",
+  "wrong": [
+   "are"
+  ],
+  "why": "'Everyone', 'everybody' and 'each' are singular."
+ },
+ {
+  "id": "g1-008",
+  "level": 1,
+  "topic": "Subject-verb agreement",
+  "kind": "blank",
+  "prompt": "There ___ a lot of people at the concert.",
+  "answer": "were",
+  "wrong": [
+   "was"
+  ],
+  "why": "After 'there', the verb agrees with what follows. 'A lot of people' is plural, so use 'were'."
+ },
+ {
+  "id": "g1-009",
+  "level": 1,
+  "topic": "Verb tenses",
+  "kind": "blank",
+  "prompt": "I ___ that movie last week.",
+  "answer": "saw",
+  "wrong": [
+   "have seen",
+   "see"
+  ],
+  "why": "Use the simple past with a finished time like 'last week' or 'yesterday'."
+ },
+ {
+  "id": "g1-010",
+  "level": 1,
+  "topic": "Verb tenses",
+  "kind": "blank",
+  "prompt": "She ___ here since 2019.",
+  "answer": "has lived",
+  "wrong": [
+   "lives",
+   "lived"
+  ],
+  "why": "Use the present perfect (has/have + past participle) with 'since' or 'for' when something started in the past and is still true."
+ },
+ {
+  "id": "g1-011",
+  "level": 1,
+  "topic": "Verb tenses",
+  "kind": "blank",
+  "prompt": "Right now, they ___ dinner.",
+  "answer": "are eating",
+  "wrong": [
+   "eat",
+   "eats"
+  ],
+  "why": "Use the present continuous (am/is/are + -ing) for something happening at this moment."
+ },
+ {
+  "id": "g1-012",
+  "level": 1,
+  "topic": "Verb tenses",
+  "kind": "blank",
+  "prompt": "If it rains tomorrow, we ___ inside.",
+  "answer": "will stay",
+  "wrong": [
+   "would stay",
+   "stayed"
+  ],
+  "why": "For a real possibility in the future, use if + present, then will + verb."
+ },
+ {
+  "id": "g1-013",
+  "level": 1,
+  "topic": "Verb tenses",
+  "kind": "blank",
+  "prompt": "When I was a child, I ___ in the garden every day.",
+  "answer": "played",
+  "wrong": [
+   "have played",
+   "play"
+  ],
+  "why": "A finished period in the past ('when I was a child') takes the simple past."
+ },
+ {
+  "id": "g1-014",
+  "level": 1,
+  "topic": "Sound-alikes",
+  "kind": "blank",
+  "prompt": "The dog wagged ___ tail.",
+  "answer": "its",
+  "wrong": [
+   "it's"
+  ],
+  "why": "'Its' shows possession. 'It's' always means 'it is' or 'it has'."
+ },
+ {
+  "id": "g1-015",
+  "level": 1,
+  "topic": "Sound-alikes",
+  "kind": "blank",
+  "prompt": "___ going to be a long day.",
+  "answer": "It's",
+  "wrong": [
+   "Its"
+  ],
+  "why": "'It's' is short for 'it is'. Test it: 'It is going to be a long day' works."
+ },
+ {
+  "id": "g1-016",
+  "level": 1,
+  "topic": "Sound-alikes",
+  "kind": "blank",
+  "prompt": "The students left ___ books in the classroom.",
+  "answer": "their",
+  "wrong": [
+   "there",
+   "they're"
+  ],
+  "why": "'Their' shows possession, 'there' is a place, and 'they're' means 'they are'."
+ },
+ {
+  "id": "g1-017",
+  "level": 1,
+  "topic": "Sound-alikes",
+  "kind": "blank",
+  "prompt": "___ coming over after work.",
+  "answer": "They're",
+  "wrong": [
+   "Their",
+   "There"
+  ],
+  "why": "'They're' is short for 'they are'."
+ },
+ {
+  "id": "g1-018",
+  "level": 1,
+  "topic": "Sound-alikes",
+  "kind": "blank",
+  "prompt": "Is this ___ jacket?",
+  "answer": "your",
+  "wrong": [
+   "you're"
+  ],
+  "why": "'Your' shows possession. 'You're' means 'you are'."
+ },
+ {
+  "id": "g1-019",
+  "level": 1,
+  "topic": "Sound-alikes",
+  "kind": "blank",
+  "prompt": "I think ___ right about that.",
+  "answer": "you're",
+  "wrong": [
+   "your"
+  ],
+  "why": "'You're' is short for 'you are': 'I think you are right.'"
+ },
+ {
+  "id": "g1-020",
+  "level": 1,
+  "topic": "Sound-alikes",
+  "kind": "blank",
+  "prompt": "This coffee is ___ hot to drink.",
+  "answer": "too",
+  "wrong": [
+   "to",
+   "two"
+  ],
+  "why": "'Too' means 'more than enough' or 'also'. 'To' is a preposition, and 'two' is the number."
+ },
+ {
+  "id": "g1-021",
+  "level": 1,
+  "topic": "Prepositions",
+  "kind": "blank",
+  "prompt": "The meeting is ___ Monday.",
+  "answer": "on",
+  "wrong": [
+   "in",
+   "at"
+  ],
+  "why": "Use 'on' with days and dates, 'in' with months and years, and 'at' with clock times."
+ },
+ {
+  "id": "g1-022",
+  "level": 1,
+  "topic": "Prepositions",
+  "kind": "blank",
+  "prompt": "I was born ___ 1998.",
+  "answer": "in",
+  "wrong": [
+   "on",
+   "at"
+  ],
+  "why": "Use 'in' with years, months and seasons."
+ },
+ {
+  "id": "g1-023",
+  "level": 1,
+  "topic": "Prepositions",
+  "kind": "blank",
+  "prompt": "The train leaves ___ 6:30.",
+  "answer": "at",
+  "wrong": [
+   "on",
+   "in"
+  ],
+  "why": "Use 'at' with clock times."
+ },
+ {
+  "id": "g1-024",
+  "level": 1,
+  "topic": "Prepositions",
+  "kind": "blank",
+  "prompt": "She's really good ___ math.",
+  "answer": "at",
+  "wrong": [
+   "in",
+   "on"
+  ],
+  "why": "We say 'good at' a skill or subject."
+ },
+ {
+  "id": "g1-025",
+  "level": 1,
+  "topic": "Prepositions",
+  "kind": "blank",
+  "prompt": "It depends ___ the weather.",
+  "answer": "on",
+  "wrong": [
+   "of",
+   "from"
+  ],
+  "why": "The verb 'depend' is always followed by 'on'."
+ },
+ {
+  "id": "g1-026",
+  "level": 1,
+  "topic": "Comparisons",
+  "kind": "blank",
+  "prompt": "This test was ___ than the last one.",
+  "answer": "easier",
+  "wrong": [
+   "more easy",
+   "easiest"
+  ],
+  "why": "Short adjectives add -er to compare two things. 'Easy' becomes 'easier'."
+ },
+ {
+  "id": "g1-027",
+  "level": 1,
+  "topic": "Comparisons",
+  "kind": "blank",
+  "prompt": "She is the ___ person on our team.",
+  "answer": "most creative",
+  "wrong": [
+   "more creative",
+   "creativest"
+  ],
+  "why": "Comparing three or more uses the superlative. Long adjectives use 'most' instead of -est."
+ },
+ {
+  "id": "g1-028",
+  "level": 1,
+  "topic": "Comparisons",
+  "kind": "blank",
+  "prompt": "My car isn't as fast ___ yours.",
+  "answer": "as",
+  "wrong": [
+   "than",
+   "like"
+  ],
+  "why": "The pattern is 'as ... as': as fast as yours."
+ },
+ {
+  "id": "g1-029",
+  "level": 1,
+  "topic": "Countable and uncountable",
+  "kind": "blank",
+  "prompt": "Can you give me some ___?",
+  "answer": "advice",
+  "wrong": [
+   "advices"
+  ],
+  "why": "'Advice' is uncountable. Say 'some advice' or 'a piece of advice'."
+ },
+ {
+  "id": "g1-030",
+  "level": 1,
+  "topic": "Countable and uncountable",
+  "kind": "blank",
+  "prompt": "How ___ people came to the meeting?",
+  "answer": "many",
+  "wrong": [
+   "much"
+  ],
+  "why": "Use 'many' with things you can count and 'much' with things you can't."
+ },
+ {
+  "id": "g1-031",
+  "level": 1,
+  "topic": "Countable and uncountable",
+  "kind": "blank",
+  "prompt": "There isn't ___ milk left.",
+  "answer": "much",
+  "wrong": [
+   "many"
+  ],
+  "why": "'Milk' can't be counted, so use 'much'."
+ },
+ {
+  "id": "g1-032",
+  "level": 1,
+  "topic": "Pronouns",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "My friend and I went to the store.",
+  "wrong": [
+   "My friend and me went to the store."
+  ],
+  "why": "Use 'I' when it's part of the subject. Test it: drop 'my friend and' and you'd say 'I went', not 'me went'."
+ },
+ {
+  "id": "g1-033",
+  "level": 1,
+  "topic": "Pronouns",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "She gave the tickets to Sam and me.",
+  "wrong": [
+   "She gave the tickets to Sam and I."
+  ],
+  "why": "After a preposition like 'to', use 'me'. Test it: you'd say 'gave the tickets to me'."
+ },
+ {
+  "id": "g1-034",
+  "level": 1,
+  "topic": "Questions and negatives",
+  "kind": "blank",
+  "prompt": "___ she like coffee?",
+  "answer": "Does",
+  "wrong": [
+   "Do"
+  ],
+  "why": "Questions with he, she or it use 'does'."
+ },
+ {
+  "id": "g1-035",
+  "level": 1,
+  "topic": "Questions and negatives",
+  "kind": "blank",
+  "prompt": "He ___ want to come with us.",
+  "answer": "doesn't",
+  "wrong": [
+   "don't"
+  ],
+  "why": "Use 'doesn't' with he, she and it; 'don't' with I, you, we and they."
+ },
+ {
+  "id": "g1-036",
+  "level": 1,
+  "topic": "Questions and negatives",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "I don't know where she lives.",
+  "wrong": [
+   "I don't know where does she live."
+  ],
+  "why": "When a question sits inside a statement, it keeps normal word order: where she lives."
+ },
+ {
+  "id": "g2-001",
+  "level": 2,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "The new law will ___ small businesses.",
+  "answer": "affect",
+  "wrong": [
+   "effect"
+  ],
+  "why": "'Affect' is usually the verb (to influence). 'Effect' is usually the noun (the result)."
+ },
+ {
+  "id": "g2-002",
+  "level": 2,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "The medicine had a strong ___ on me.",
+  "answer": "effect",
+  "wrong": [
+   "affect"
+  ],
+  "why": "Here you need the noun, the result: an effect."
+ },
+ {
+  "id": "g2-003",
+  "level": 2,
+  "topic": "Fewer and less",
+  "kind": "blank",
+  "prompt": "There were ___ than ten people in line.",
+  "answer": "fewer",
+  "wrong": [
+   "less"
+  ],
+  "why": "Use 'fewer' for things you can count (people) and 'less' for amounts you can't (time, water)."
+ },
+ {
+  "id": "g2-004",
+  "level": 2,
+  "topic": "Fewer and less",
+  "kind": "blank",
+  "prompt": "I drink ___ coffee than I used to.",
+  "answer": "less",
+  "wrong": [
+   "fewer"
+  ],
+  "why": "Coffee as a drink isn't counted one by one, so use 'less'."
+ },
+ {
+  "id": "g2-005",
+  "level": 2,
+  "topic": "Fewer and less",
+  "kind": "blank",
+  "prompt": "A large ___ of people showed up.",
+  "answer": "number",
+  "wrong": [
+   "amount"
+  ],
+  "why": "Use 'number' for things you can count and 'amount' for things you can't."
+ },
+ {
+  "id": "g2-006",
+  "level": 2,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "She is taller ___ her sister.",
+  "answer": "than",
+  "wrong": [
+   "then"
+  ],
+  "why": "'Than' compares. 'Then' is about time or order."
+ },
+ {
+  "id": "g2-007",
+  "level": 2,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "We ate dinner and ___ watched a movie.",
+  "answer": "then",
+  "wrong": [
+   "than"
+  ],
+  "why": "'Then' means 'next' or 'after that'."
+ },
+ {
+  "id": "g2-008",
+  "level": 2,
+  "topic": "Who and whom",
+  "kind": "blank",
+  "prompt": "To ___ should I address the letter?",
+  "answer": "whom",
+  "wrong": [
+   "who"
+  ],
+  "why": "Use 'whom' when it's the object. Test it: you'd address it to him, and him goes with whom."
+ },
+ {
+  "id": "g2-009",
+  "level": 2,
+  "topic": "Who and whom",
+  "kind": "blank",
+  "prompt": "___ is calling, please?",
+  "answer": "Who",
+  "wrong": [
+   "Whom"
+  ],
+  "why": "Use 'who' when it's the subject. Test it: he is calling, and he goes with who."
+ },
+ {
+  "id": "g2-010",
+  "level": 2,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "___ car is parked outside?",
+  "answer": "Whose",
+  "wrong": [
+   "Who's"
+  ],
+  "why": "'Whose' shows possession. 'Who's' means 'who is' or 'who has'."
+ },
+ {
+  "id": "g2-011",
+  "level": 2,
+  "topic": "Confused words",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "Who's ready to leave?",
+  "wrong": [
+   "Whose ready to leave?"
+  ],
+  "why": "'Who's' is short for 'who is': 'Who is ready to leave?'"
+ },
+ {
+  "id": "g2-012",
+  "level": 2,
+  "topic": "Lie and lay",
+  "kind": "blank",
+  "prompt": "I ___ down for a nap every afternoon.",
+  "answer": "lie",
+  "wrong": [
+   "lay"
+  ],
+  "why": "'Lie' means to recline and takes no object. 'Lay' means to put something down and needs an object."
+ },
+ {
+  "id": "g2-013",
+  "level": 2,
+  "topic": "Lie and lay",
+  "kind": "blank",
+  "prompt": "Please ___ the book on the desk.",
+  "answer": "lay",
+  "wrong": [
+   "lie"
+  ],
+  "why": "You're putting something (the book) down, so use 'lay'."
+ },
+ {
+  "id": "g2-014",
+  "level": 2,
+  "topic": "Verb forms",
+  "kind": "blank",
+  "prompt": "I ___ finished it if I'd had more time.",
+  "answer": "could have",
+  "wrong": [
+   "could of"
+  ],
+  "why": "'Could of' is a mishearing of 'could've'. Always write 'could have', 'should have', 'would have'."
+ },
+ {
+  "id": "g2-015",
+  "level": 2,
+  "topic": "Verb forms",
+  "kind": "blank",
+  "prompt": "We're ___ to arrive at noon.",
+  "answer": "supposed",
+  "wrong": [
+   "suppose"
+  ],
+  "why": "Write 'supposed to', with a d, even though the d is hard to hear."
+ },
+ {
+  "id": "g2-016",
+  "level": 2,
+  "topic": "Verb forms",
+  "kind": "blank",
+  "prompt": "I'm not ___ waking up this early.",
+  "answer": "used to",
+  "wrong": [
+   "use to"
+  ],
+  "why": "'Be used to' (accustomed to) keeps the d: I'm used to it."
+ },
+ {
+  "id": "g2-017",
+  "level": 2,
+  "topic": "Adjective or adverb",
+  "kind": "blank",
+  "prompt": "You did ___ on the exam!",
+  "answer": "well",
+  "wrong": [
+   "good"
+  ],
+  "why": "'Well' is the adverb that describes how you did something. 'Good' describes a thing: a good exam."
+ },
+ {
+  "id": "g2-018",
+  "level": 2,
+  "topic": "Pronouns",
+  "kind": "blank",
+  "prompt": "Between you and ___, I think he's wrong.",
+  "answer": "me",
+  "wrong": [
+   "I"
+  ],
+  "why": "'Between' is a preposition, so it's followed by 'me', not 'I'."
+ },
+ {
+  "id": "g2-019",
+  "level": 2,
+  "topic": "Pronouns",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "She and her friends are going.",
+  "wrong": [
+   "Her and her friends are going."
+  ],
+  "why": "Use 'she' as part of the subject. Test it: you'd say 'she is going', not 'her is going'."
+ },
+ {
+  "id": "g2-020",
+  "level": 2,
+  "topic": "Conditionals",
+  "kind": "blank",
+  "prompt": "If I ___ you, I'd take the job.",
+  "answer": "were",
+  "wrong": [
+   "was"
+  ],
+  "why": "For imaginary situations, use 'were' with every subject: if I were, if she were."
+ },
+ {
+  "id": "g2-021",
+  "level": 2,
+  "topic": "Conditionals",
+  "kind": "blank",
+  "prompt": "If I had known, I ___ you.",
+  "answer": "would have told",
+  "wrong": [
+   "would tell",
+   "will tell"
+  ],
+  "why": "For an imagined past: if + had + past participle, then would have + past participle."
+ },
+ {
+  "id": "g2-022",
+  "level": 2,
+  "topic": "Run-on sentences",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "I was tired, so I went to bed early.",
+  "wrong": [
+   "I was tired, I went to bed early."
+  ],
+  "why": "A comma alone can't join two complete sentences. That's a comma splice. Add a joining word like 'so' or 'and', a semicolon, or a period."
+ },
+ {
+  "id": "g2-023",
+  "level": 2,
+  "topic": "Run-on sentences",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "It's raining; we should stay in.",
+  "wrong": [
+   "It's raining, we should stay in."
+  ],
+  "why": "A semicolon can join two closely related complete sentences. A comma can't."
+ },
+ {
+  "id": "g2-024",
+  "level": 2,
+  "topic": "Apostrophes",
+  "kind": "blank",
+  "prompt": "The ___ toys were all over the floor.",
+  "answer": "children's",
+  "wrong": [
+   "childrens'",
+   "childrens"
+  ],
+  "why": "'Children' is already plural, so add 's to show possession: children's."
+ },
+ {
+  "id": "g2-025",
+  "level": 2,
+  "topic": "Apostrophes",
+  "kind": "blank",
+  "prompt": "My two ___ cars are both red.",
+  "answer": "sisters'",
+  "wrong": [
+   "sister's",
+   "sisters"
+  ],
+  "why": "For a plural noun ending in s, put the apostrophe after the s: two sisters' cars."
+ },
+ {
+  "id": "g2-026",
+  "level": 2,
+  "topic": "Apostrophes",
+  "kind": "blank",
+  "prompt": "We bought three ___ at the market.",
+  "answer": "apples",
+  "wrong": [
+   "apple's",
+   "apples'"
+  ],
+  "why": "Plain plurals never take an apostrophe."
+ },
+ {
+  "id": "g2-027",
+  "level": 2,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "Bring a snack to share, ___ chips or cookies.",
+  "answer": "e.g.",
+  "wrong": [
+   "i.e."
+  ],
+  "why": "'e.g.' means 'for example'. 'i.e.' means 'that is' and restates something exactly."
+ },
+ {
+  "id": "g2-028",
+  "level": 2,
+  "topic": "Subject-verb agreement",
+  "kind": "blank",
+  "prompt": "Each of the players ___ a uniform.",
+  "answer": "has",
+  "wrong": [
+   "have"
+  ],
+  "why": "'Each' is singular, even when followed by 'of the players'."
+ },
+ {
+  "id": "g2-029",
+  "level": 2,
+  "topic": "Subject-verb agreement",
+  "kind": "blank",
+  "prompt": "Neither the manager nor the employees ___ happy.",
+  "answer": "were",
+  "wrong": [
+   "was"
+  ],
+  "why": "With 'neither ... nor' and 'either ... or', the verb agrees with the nearer subject: employees were."
+ },
+ {
+  "id": "g2-030",
+  "level": 2,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "Don't ___ your keys.",
+  "answer": "lose",
+  "wrong": [
+   "loose"
+  ],
+  "why": "'Lose' means to misplace. 'Loose' means not tight."
+ },
+ {
+  "id": "g2-031",
+  "level": 2,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "Everyone ___ Tom came to the party.",
+  "answer": "except",
+  "wrong": [
+   "accept"
+  ],
+  "why": "'Except' means 'but' or 'excluding'. 'Accept' means to receive or agree to."
+ },
+ {
+  "id": "g2-032",
+  "level": 2,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "Please ___ my apology.",
+  "answer": "accept",
+  "wrong": [
+   "except"
+  ],
+  "why": "'Accept' means to receive or agree to."
+ },
+ {
+  "id": "g2-033",
+  "level": 2,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "Can you ___ me five dollars?",
+  "answer": "lend",
+  "wrong": [
+   "borrow"
+  ],
+  "why": "You borrow from someone. You lend to someone."
+ },
+ {
+  "id": "g2-034",
+  "level": 2,
+  "topic": "Confused words",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "Regardless of the cost, we're going.",
+  "wrong": [
+   "Irregardless of the cost, we're going."
+  ],
+  "why": "'Irregardless' is widely treated as nonstandard. Use 'regardless'."
+ },
+ {
+  "id": "g2-035",
+  "level": 2,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "I'm not sure ___ she'll come.",
+  "answer": "whether",
+  "wrong": [
+   "weather"
+  ],
+  "why": "'Whether' introduces a choice. 'Weather' is rain and sunshine."
+ },
+ {
+  "id": "g3-001",
+  "level": 3,
+  "topic": "Dangling modifiers",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "Walking to school, I saw a rainbow.",
+  "wrong": [
+   "Walking to school, a rainbow appeared."
+  ],
+  "why": "An opening -ing phrase must describe the subject right after the comma. A rainbow wasn't walking to school."
+ },
+ {
+  "id": "g3-002",
+  "level": 3,
+  "topic": "Dangling modifiers",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "After finishing the report, she sent it to her boss.",
+  "wrong": [
+   "After finishing the report, it was sent to her boss."
+  ],
+  "why": "Who finished the report? The subject after the comma must be the person doing it: she."
+ },
+ {
+  "id": "g3-003",
+  "level": 3,
+  "topic": "Dangling modifiers",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "Having finished dinner, we washed the dishes.",
+  "wrong": [
+   "Having finished dinner, the dishes were washed."
+  ],
+  "why": "The dishes didn't finish dinner. Make the people who ate the subject."
+ },
+ {
+  "id": "g3-004",
+  "level": 3,
+  "topic": "Misplaced modifiers",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "I found a man's gold watch.",
+  "wrong": [
+   "I found a gold man's watch."
+  ],
+  "why": "Put describing words next to what they describe. The watch is gold, not the man."
+ },
+ {
+  "id": "g3-005",
+  "level": 3,
+  "topic": "Parallel structure",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "She likes hiking, swimming, and biking.",
+  "wrong": [
+   "She likes hiking, swimming, and to bike."
+  ],
+  "why": "Items in a list should share the same form: hiking, swimming, biking."
+ },
+ {
+  "id": "g3-006",
+  "level": 3,
+  "topic": "Parallel structure",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "The class was long, boring, and confusing.",
+  "wrong": [
+   "The class was long, boring, and it confused me."
+  ],
+  "why": "Keep list items the same kind of word. Here, three adjectives."
+ },
+ {
+  "id": "g3-007",
+  "level": 3,
+  "topic": "Parallel structure",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "The goal is to reduce costs and to improve quality.",
+  "wrong": [
+   "The goal is reducing costs and to improve quality."
+  ],
+  "why": "Both goals should take the same form: to reduce, to improve."
+ },
+ {
+  "id": "g3-008",
+  "level": 3,
+  "topic": "Subjunctive",
+  "kind": "blank",
+  "prompt": "The doctor recommended that he ___ more water.",
+  "answer": "drink",
+  "wrong": [
+   "drinks",
+   "drank"
+  ],
+  "why": "After verbs like recommend, insist, suggest or demand followed by 'that', use the base form: that he drink."
+ },
+ {
+  "id": "g3-009",
+  "level": 3,
+  "topic": "Subjunctive",
+  "kind": "blank",
+  "prompt": "It's essential that every student ___ on time.",
+  "answer": "be",
+  "wrong": [
+   "is",
+   "will be"
+  ],
+  "why": "After 'it's essential that' or 'it's important that', use the base form: that every student be."
+ },
+ {
+  "id": "g3-010",
+  "level": 3,
+  "topic": "Subjunctive",
+  "kind": "blank",
+  "prompt": "I wish I ___ more time.",
+  "answer": "had",
+  "wrong": [
+   "have",
+   "would have"
+  ],
+  "why": "Wishes about the present use the past form: I wish I had."
+ },
+ {
+  "id": "g3-011",
+  "level": 3,
+  "topic": "Conditionals",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "If I had known, I would have come.",
+  "wrong": [
+   "If I would have known, I would have come."
+  ],
+  "why": "In the 'if' part, use 'had known', not 'would have known'."
+ },
+ {
+  "id": "g3-012",
+  "level": 3,
+  "topic": "Which and that",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "The car that I bought last year needs new tires.",
+  "wrong": [
+   "The car, that I bought last year, needs new tires."
+  ],
+  "why": "'That' introduces essential information and never takes commas."
+ },
+ {
+  "id": "g3-013",
+  "level": 3,
+  "topic": "Which and that",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "My car, which is ten years old, still runs well.",
+  "wrong": [
+   "My car which is ten years old still runs well."
+  ],
+  "why": "Extra, non-essential information introduced by 'which' is set off with commas."
+ },
+ {
+  "id": "g3-014",
+  "level": 3,
+  "topic": "Colons and semicolons",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "You'll need three things: a pen, paper, and patience.",
+  "wrong": [
+   "You'll need: a pen, paper, and patience."
+  ],
+  "why": "A colon should come after a complete sentence. Don't put one between a verb and its list."
+ },
+ {
+  "id": "g3-015",
+  "level": 3,
+  "topic": "Colons and semicolons",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "I have a meeting at noon; however, I can call you later.",
+  "wrong": [
+   "I have a meeting at noon, however, I can call you later."
+  ],
+  "why": "When 'however' joins two complete sentences, put a semicolon (or a period) before it and a comma after."
+ },
+ {
+  "id": "g3-016",
+  "level": 3,
+  "topic": "Tense consistency",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "She walked in and sat down.",
+  "wrong": [
+   "She walks in and sat down."
+  ],
+  "why": "Don't switch tenses in the middle of describing one event."
+ },
+ {
+  "id": "g3-017",
+  "level": 3,
+  "topic": "Subject-verb agreement",
+  "kind": "blank",
+  "prompt": "The number of applicants ___ grown every year.",
+  "answer": "has",
+  "wrong": [
+   "have"
+  ],
+  "why": "'The number of' is singular. 'A number of' is plural."
+ },
+ {
+  "id": "g3-018",
+  "level": 3,
+  "topic": "Subject-verb agreement",
+  "kind": "blank",
+  "prompt": "A number of students ___ absent today.",
+  "answer": "were",
+  "wrong": [
+   "was"
+  ],
+  "why": "'A number of' means 'several', so it takes a plural verb."
+ },
+ {
+  "id": "g3-019",
+  "level": 3,
+  "topic": "Subject-verb agreement",
+  "kind": "blank",
+  "prompt": "Neither of the options ___ ideal.",
+  "answer": "is",
+  "wrong": [
+   "are"
+  ],
+  "why": "In formal writing, 'neither' and 'either' on their own are singular."
+ },
+ {
+  "id": "g3-020",
+  "level": 3,
+  "topic": "Subject-verb agreement",
+  "kind": "blank",
+  "prompt": "One of my friends ___ a pilot.",
+  "answer": "is",
+  "wrong": [
+   "are"
+  ],
+  "why": "The subject is 'one', so the verb is singular."
+ },
+ {
+  "id": "g3-021",
+  "level": 3,
+  "topic": "Subject-verb agreement",
+  "kind": "blank",
+  "prompt": "None of the cake ___ left.",
+  "answer": "was",
+  "wrong": [
+   "were"
+  ],
+  "why": "With an uncountable noun like 'cake', 'none' takes a singular verb."
+ },
+ {
+  "id": "g3-022",
+  "level": 3,
+  "topic": "Subject-verb agreement",
+  "kind": "blank",
+  "prompt": "The criteria for the award ___ strict.",
+  "answer": "are",
+  "wrong": [
+   "is"
+  ],
+  "why": "'Criteria' is plural. The singular is 'criterion'."
+ },
+ {
+  "id": "g3-023",
+  "level": 3,
+  "topic": "Subject-verb agreement",
+  "kind": "blank",
+  "prompt": "These phenomena ___ rare.",
+  "answer": "are",
+  "wrong": [
+   "is"
+  ],
+  "why": "'Phenomena' is plural. The singular is 'phenomenon'."
+ },
+ {
+  "id": "g3-024",
+  "level": 3,
+  "topic": "Lie and lay",
+  "kind": "blank",
+  "prompt": "Yesterday I ___ on the couch all afternoon.",
+  "answer": "lay",
+  "wrong": [
+   "laid",
+   "lied"
+  ],
+  "why": "The past tense of 'lie' (recline) is 'lay'. 'Laid' is the past of 'lay' (put down)."
+ },
+ {
+  "id": "g3-025",
+  "level": 3,
+  "topic": "Lie and lay",
+  "kind": "blank",
+  "prompt": "She ___ the baby in the crib.",
+  "answer": "laid",
+  "wrong": [
+   "lay",
+   "layed"
+  ],
+  "why": "She put the baby down, so it's the past of 'lay': laid."
+ },
+ {
+  "id": "g3-026",
+  "level": 3,
+  "topic": "Who and whom",
+  "kind": "blank",
+  "prompt": "The award goes to ___ finishes first.",
+  "answer": "whoever",
+  "wrong": [
+   "whomever"
+  ],
+  "why": "Inside its clause, the word is the subject of 'finishes', so use 'whoever'."
+ },
+ {
+  "id": "g3-027",
+  "level": 3,
+  "topic": "Who and whom",
+  "kind": "blank",
+  "prompt": "Invite ___ you like.",
+  "answer": "whomever",
+  "wrong": [
+   "whoever"
+  ],
+  "why": "Inside its clause, the word is the object of 'like' (you like him), so use 'whomever'."
+ },
+ {
+  "id": "g3-028",
+  "level": 3,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "The new manager hopes to ___ real change.",
+  "answer": "effect",
+  "wrong": [
+   "affect"
+  ],
+  "why": "As a verb, 'effect' means to bring about. To effect change is to make change happen."
+ },
+ {
+  "id": "g3-029",
+  "level": 3,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "The house ___ five bedrooms.",
+  "answer": "comprises",
+  "wrong": [
+   "comprises of"
+  ],
+  "why": "'Comprises' already means 'is made up of', so it never takes 'of'."
+ },
+ {
+  "id": "g3-030",
+  "level": 3,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "We walked ___ than we planned.",
+  "answer": "farther",
+  "wrong": [
+   "further"
+  ],
+  "why": "Careful writers use 'farther' for physical distance and 'further' for degree or extent."
+ },
+ {
+  "id": "g3-031",
+  "level": 3,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "Let's discuss this ___ tomorrow.",
+  "answer": "further",
+  "wrong": [
+   "farther"
+  ],
+  "why": "'Further' means more or additional, so it isn't about physical distance."
+ },
+ {
+  "id": "g3-032",
+  "level": 3,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "Please ___ that the door is locked.",
+  "answer": "ensure",
+  "wrong": [
+   "insure"
+  ],
+  "why": "'Ensure' means make sure. 'Insure' means to cover with insurance."
+ },
+ {
+  "id": "g3-033",
+  "level": 3,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "The ___ reason we moved was the job.",
+  "answer": "principal",
+  "wrong": [
+   "principle"
+  ],
+  "why": "'Principal' means main. A 'principle' is a rule or belief."
+ },
+ {
+  "id": "g3-034",
+  "level": 3,
+  "topic": "Confused words",
+  "kind": "blank",
+  "prompt": "She refused to compromise her ___.",
+  "answer": "principles",
+  "wrong": [
+   "principals"
+  ],
+  "why": "Rules or beliefs are principles."
+ },
+ {
+  "id": "g3-035",
+  "level": 3,
+  "topic": "Adjective or adverb",
+  "kind": "pick",
+  "prompt": "Which sentence is correct?",
+  "answer": "I feel bad about the mistake.",
+  "wrong": [
+   "I feel badly about the mistake."
+  ],
+  "why": "After 'feel' used as a linking verb, use the adjective 'bad'. 'Feel badly' would describe your sense of touch."
+ }
+]

@@ -10,16 +10,22 @@ final class GameStore {
     static let unlockShare = 0.7
     /// Mastery (0–5) at which a word counts as mastered.
     static let masteredAt = 4
+    /// Grammar questions are quicker to learn, so 2 right answers master one.
+    static let grammarMasteredAt = 2
 
     private(set) var words: [Word] = []
     private(set) var progress = PlayerProgress()
+    private(set) var grammar: [GrammarItem] = []
     /// Set when a new level unlocks; the app shows a banner and clears it.
-    var levelUp: Int?
+    var levelUp: LevelUp?
     private(set) var syncMessage = "Playing offline"
     private(set) var downloading: Set<Int> = []
+    private(set) var downloadingGrammar: Set<Int> = []
 
     @ObservationIgnored private var bundled: [Word] = []
     @ObservationIgnored private var downloaded: [Word] = []
+    @ObservationIgnored private var bundledGrammar: [GrammarItem] = []
+    @ObservationIgnored private var downloadedGrammar: [GrammarItem] = []
     @ObservationIgnored private var syncTask: Task<Void, Never>?
 
     // MARK: Files
@@ -27,6 +33,7 @@ final class GameStore {
     private static var docs: URL { FileManager.default.urls(for: .documentDirectory, in: .userDomainMask)[0] }
     private static var progressURL: URL { docs.appendingPathComponent("progress.json") }
     private static var packsURL: URL { docs.appendingPathComponent("downloaded-words.json") }
+    private static var grammarPacksURL: URL { docs.appendingPathComponent("downloaded-grammar.json") }
 
     private static let encoder: JSONEncoder = {
         let e = JSONEncoder()
@@ -53,7 +60,22 @@ final class GameStore {
            let saved = try? Self.decoder.decode(PlayerProgress.self, from: data) {
             progress = saved
         }
+        if let url = Bundle.main.url(forResource: "grammar", withExtension: "json"),
+           let data = try? Data(contentsOf: url),
+           let list = try? JSONDecoder().decode([GrammarItem].self, from: data) {
+            bundledGrammar = list
+        }
+        if let data = try? Data(contentsOf: Self.grammarPacksURL),
+           let list = try? JSONDecoder().decode([GrammarItem].self, from: data) {
+            downloadedGrammar = list
+        }
         rebuildWords()
+        rebuildGrammar()
+    }
+
+    private func rebuildGrammar() {
+        var seen = Set<String>()
+        grammar = (bundledGrammar + downloadedGrammar).filter { seen.insert($0.id).inserted }
     }
 
     private func rebuildWords() {
@@ -73,6 +95,12 @@ final class GameStore {
     private func saveDownloaded() {
         if let data = try? JSONEncoder().encode(downloaded) {
             try? data.write(to: Self.packsURL, options: .atomic)
+        }
+    }
+
+    private func saveDownloadedGrammar() {
+        if let data = try? JSONEncoder().encode(downloadedGrammar) {
+            try? data.write(to: Self.grammarPacksURL, options: .atomic)
         }
     }
 
@@ -123,6 +151,7 @@ final class GameStore {
         case .match: return "Best \(Int(b))s"
         case .guess: return "Best streak \(Int(b))"
         case .cards: return nil
+        case .grammar: return "Best \(Int(b))/10"
         }
     }
 
@@ -225,8 +254,125 @@ final class GameStore {
         }
         if share >= Self.unlockShare && hasPack(next) {
             progress.unlockedLevel = next
-            levelUp = next
+            levelUp = LevelUp(track: .words, level: next)
             changed()
+        }
+    }
+
+    // MARK: Grammar
+
+    var grammarLevel: Int { progress.grammarLevel }
+    var availableGrammar: [GrammarItem] { grammar.filter { $0.level <= progress.grammarLevel } }
+    func mastery(_ item: GrammarItem) -> Int { progress.mastery[item.masteryKey] ?? 0 }
+    func isMastered(_ item: GrammarItem) -> Bool { mastery(item) >= Self.grammarMasteredAt }
+    var grammarMasteredCount: Int { availableGrammar.filter { isMastered($0) }.count }
+    func hasGrammarPack(_ level: Int) -> Bool { grammar.contains { $0.level == level } }
+
+    func grammarStats(level: Int) -> (mastered: Int, total: Int) {
+        let list = grammar.filter { $0.level == level }
+        return (list.filter { isMastered($0) }.count, list.count)
+    }
+
+    /// Unlocked topics in the order they're introduced, with how many questions in each are mastered.
+    var grammarTopics: [(topic: String, mastered: Int, total: Int, newest: Bool)] {
+        var order: [String] = []
+        var counts: [String: (Int, Int)] = [:]
+        var newest: Set<String> = []
+        for item in availableGrammar.sorted(by: { ($0.level, $0.id) < ($1.level, $1.id) }) {
+            if counts[item.topic] == nil { order.append(item.topic) }
+            let c = counts[item.topic] ?? (0, 0)
+            counts[item.topic] = (c.0 + (isMastered(item) ? 1 : 0), c.1 + 1)
+            if item.level == grammarLevel { newest.insert(item.topic) }
+        }
+        return order.map { (topic: $0, mastered: counts[$0]?.0 ?? 0, total: counts[$0]?.1 ?? 0, newest: newest.contains($0)) }
+    }
+
+    var ruleOfTheDay: GrammarItem? {
+        let list = availableGrammar.sorted { $0.id < $1.id }
+        guard !list.isEmpty else { return nil }
+        let day = Calendar.current.ordinality(of: .day, in: .era, for: Date()) ?? 0
+        return list[(day * 7) % list.count]
+    }
+
+    var grammarHint: String {
+        let level = grammarLevel
+        let s = grammarStats(level: level)
+        if s.total == 0 {
+            return downloadingGrammar.contains(level) ? "Getting Grammar level \(level)…" : "Grammar level \(level) hasn't downloaded yet. Open Settings and tap Sync now."
+        }
+        let needed = max(0, Int((Double(s.total) * Self.unlockShare).rounded(.up)) - s.mastered)
+        if needed > 0 {
+            return "Master \(needed) more question\(needed == 1 ? "" : "s") to unlock Grammar level \(level + 1). A question is mastered after 2 right answers."
+        }
+        if downloadingGrammar.contains(level + 1) { return "Unlocking Grammar level \(level + 1): getting new questions…" }
+        if !hasServer { return "You've finished the built-in grammar levels. Add a word server in Settings to keep going." }
+        return "Grammar level \(level + 1) is ready. Couldn't download it yet; it will retry on the next sync."
+    }
+
+    /// Weighted pick: unmastered questions and the current level come up more often. `topic` limits the pick to one topic.
+    func pickGrammar(_ n: Int, topic: String? = nil) -> [GrammarItem] {
+        var pool = availableGrammar.filter { topic == nil || $0.topic == topic }
+        var out: [GrammarItem] = []
+        while out.count < n && !pool.isEmpty {
+            let weights = pool.map { Double(4 - min(3, mastery($0))) * ($0.level == grammarLevel ? 2 : 1) }
+            var r = Double.random(in: 0..<weights.reduce(0, +))
+            var i = 0
+            while i < pool.count - 1 {
+                r -= weights[i]
+                if r < 0 { break }
+                i += 1
+            }
+            out.append(pool.remove(at: i))
+        }
+        return out
+    }
+
+    func record(_ item: GrammarItem, correct: Bool) {
+        let m = mastery(item)
+        progress.mastery[item.masteryKey] = correct ? min(5, m + 1) : max(0, m - 1)
+        touchStreak()
+        changed()
+        checkGrammarLevel()
+    }
+
+    private func checkGrammarLevel() {
+        let level = grammarLevel
+        let s = grammarStats(level: level)
+        guard s.total > 0 else { return }
+        let share = Double(s.mastered) / Double(s.total)
+        let next = level + 1
+        if share >= 0.4 && !hasGrammarPack(next) {
+            Task { await fetchGrammarPack(next) }
+        }
+        if share >= Self.unlockShare && hasGrammarPack(next) {
+            progress.grammarLevel = next
+            levelUp = LevelUp(track: .grammar, level: next)
+            changed()
+        }
+    }
+
+    func fetchGrammarPack(_ level: Int) async {
+        guard !hasGrammarPack(level), !downloadingGrammar.contains(level) else { return }
+        struct Body: Encodable { let level: Int; let known: [String] }
+        guard let body = try? JSONEncoder().encode(Body(level: level, known: grammar.map(\.correctSentence))),
+              let r = request("grammar", method: "POST", body: body) else { return }
+        downloadingGrammar.insert(level)
+        defer { downloadingGrammar.remove(level) }
+        do {
+            let data = try await send(r)
+            let pack = try JSONDecoder().decode(GrammarPack.self, from: data)
+            let fresh = pack.items.enumerated().map { n, e in
+                GrammarItem(id: "g\(level)-s\(n + 1)", level: level, topic: e.topic, kind: e.kind,
+                            prompt: e.prompt, answer: e.answer, wrong: e.wrong, why: e.why)
+            }
+            guard !fresh.isEmpty else { return }
+            downloadedGrammar.append(contentsOf: fresh)
+            saveDownloadedGrammar()
+            rebuildGrammar()
+            syncMessage = "Got \(fresh.count) new grammar questions for level \(level)"
+            checkGrammarLevel()
+        } catch {
+            syncMessage = "Couldn't get Grammar level \(level): \(error.localizedDescription)"
         }
     }
 
@@ -312,7 +458,11 @@ final class GameStore {
             for level in 1...(currentLevel + 1) where !hasPack(level) {
                 await fetchPack(level)
             }
+            for level in 1...(grammarLevel + 1) where !hasGrammarPack(level) {
+                await fetchGrammarPack(level)
+            }
             checkLevel()
+            checkGrammarLevel()
             await push()
         } catch {
             syncMessage = "Sync failed: \(error.localizedDescription)"

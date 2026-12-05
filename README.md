@@ -1,6 +1,6 @@
 # Wordplay
 
-Vocabulary games for iPhone: a native SwiftUI app with five games, levels that unlock as you master words, and an optional Cloudflare Worker that writes new word packs and backs up your progress.
+Vocabulary and grammar practice for iPhone: a native SwiftUI app with two tracks (Vocabulary and Grammar), levels that unlock as you improve, and an optional Cloudflare Worker that writes new levels and backs up your progress.
 
 ## Games
 
@@ -11,6 +11,17 @@ Vocabulary games for iPhone: a native SwiftUI app with five games, levels that u
 | Synonym match | Pair 5 words with their synonyms against the clock. Each mistake adds 5 seconds. |
 | Letter by letter | Guess the word from its definition one letter at a time. 6 wrong letters and it's revealed. |
 | Flashcards | Flip a card, then mark "I knew it" or "Still learning". |
+| Grammar drill | 10 questions: fill in the blank or pick the correct sentence. Each answer shows the corrected sentence and why; the end screen reviews what you missed. |
+| Grammar topics | Every unlocked rule with your progress on it. Tap one to drill just that rule. |
+
+## Difficulty
+
+- **Vocabulary** is advanced from the start. Level 1 has words like *ephemeral* and *pragmatic*, levels 2–3 are GRE level (*obsequious*, *perspicacious*), and each level from the Worker gets harder.
+- **Grammar** starts with the basics and builds up:
+  - Level 1, core rules (36 questions): articles, subject-verb agreement, tenses, its/it's, their/there/they're, prepositions, comparatives, countable nouns.
+  - Level 2, common mix-ups and punctuation (35): affect/effect, fewer/less, who/whom, lie/lay, could have, conditionals, comma splices, apostrophes.
+  - Level 3, writing polish (35): dangling modifiers, parallel structure, subjunctive, which/that, colons and semicolons, whoever/whomever, tricky agreement.
+  - Level 4 and up come from the Worker: finer points careful writers trip on, then polished and expert-level editing. Contested "rules" like split infinitives and singular *they* are never tested.
 
 ## Feel
 
@@ -24,10 +35,12 @@ Vocabulary games for iPhone: a native SwiftUI app with five games, levels that u
 
 ## How progress works
 
+- The home screen switches between the Vocabulary and Grammar tracks. Each has its own levels; the day streak is shared.
 - Every word has 0–5 mastery dots. A right answer adds a dot and a wrong one removes two. Flashcards and match mistakes remove only one.
 - A word with 4 or more dots counts as **mastered**.
 - Master **70%** of a level's words to unlock the next level. Games favour the current level and words you haven't mastered.
 - Levels 1–3 (146 words) ship inside the app and work fully offline.
+- A grammar question is mastered after 2 right answers, and the same 70% rule unlocks grammar levels.
 - Level 4 and up come from the word server. When you're 40% through a level, the app asks the Worker for the next pack. The Worker has Claude write ~30 new, harder words that don't repeat anything you already have, then caches them. Each level is generated only once.
 - With a server set up, progress syncs on launch, a few seconds after you play, and when the app goes to the background. Two copies merge by keeping the best of each, so nothing earned is lost.
 
@@ -73,8 +86,9 @@ Endpoints, all requiring `Authorization: Bearer <APP_TOKEN>` except the first:
 | `GET /progress` | Returns saved progress, or `null` |
 | `PUT /progress` | Saves progress |
 | `POST /pack` `{level, known}` | Returns the word pack for a level, generating it with Claude the first time |
+| `POST /grammar` `{level, known}` | Returns the grammar questions for a level, generating them with Claude the first time |
 
-Word packs are generated with `claude-opus-5-5` at low effort, with server-side refusal fallback turned on. Each pack is one request and is cached in KV, so the cost is a few cents per level.
+Word packs are generated with `claude-opus-5-5` at low effort (grammar at medium effort, since correctness matters more there), with server-side refusal fallback turned on. Each pack is one request and is cached in KV, so the cost is a few cents per level.
 
 ## Project layout
 
@@ -90,7 +104,8 @@ ios/
     Games/                    the five games
     WordListView.swift        searchable list of unlocked words
     SettingsView.swift        server address and token, sync, reset
-    Resources/words.json      built-in levels 1–3
+    Resources/words.json      built-in vocabulary levels 1–3
+    Resources/grammar.json    built-in grammar levels 1–3
 worker/
   src/index.ts                the word server
   wrangler.toml               Worker config (KV binding)

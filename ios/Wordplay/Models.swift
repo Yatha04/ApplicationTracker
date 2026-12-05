@@ -16,6 +16,7 @@ struct PlayerProgress: Codable, Equatable {
     var streak = 0
     var lastDay = ""                   // yyyy-MM-dd, local time
     var unlockedLevel = 1
+    var grammarLevel = 1
     var updatedAt = Date(timeIntervalSince1970: 0)
 
     init() {}
@@ -29,6 +30,8 @@ struct PlayerProgress: Codable, Equatable {
         lastDay = try c.decodeIfPresent(String.self, forKey: .lastDay) ?? ""
         let level = try c.decodeIfPresent(Int.self, forKey: .unlockedLevel) ?? 1
         unlockedLevel = max(1, level)
+        let gLevel = try c.decodeIfPresent(Int.self, forKey: .grammarLevel) ?? 1
+        grammarLevel = max(1, gLevel)
         updatedAt = try c.decodeIfPresent(Date.self, forKey: .updatedAt) ?? Date(timeIntervalSince1970: 0)
     }
 
@@ -44,6 +47,7 @@ struct PlayerProgress: Codable, Equatable {
             }
         }
         r.unlockedLevel = max(a.unlockedLevel, b.unlockedLevel)
+        r.grammarLevel = max(a.grammarLevel, b.grammarLevel)
         if b.lastDay > a.lastDay || (b.lastDay == a.lastDay && b.streak > a.streak) {
             r.streak = b.streak
             r.lastDay = b.lastDay
@@ -54,8 +58,11 @@ struct PlayerProgress: Codable, Equatable {
 }
 
 enum Game: String, CaseIterable, Identifiable, Hashable {
-    case quiz, scramble, match, guess, cards
+    case quiz, scramble, match, guess, cards, grammar
     var id: String { rawValue }
+
+    /// The vocabulary games, in home-screen order (flashcards get their own wide tile).
+    static let vocabGrid: [Game] = [.quiz, .scramble, .match, .guess]
 
     static let lowerIsBetter: Set<String> = [Game.match.rawValue]
 
@@ -66,6 +73,7 @@ enum Game: String, CaseIterable, Identifiable, Hashable {
         case .match: "Synonym match"
         case .guess: "Letter by letter"
         case .cards: "Flashcards"
+        case .grammar: "Grammar drill"
         }
     }
 
@@ -76,6 +84,7 @@ enum Game: String, CaseIterable, Identifiable, Hashable {
         case .match: "M"
         case .guess: "L"
         case .cards: "F"
+        case .grammar: "G"
         }
     }
 
@@ -86,6 +95,7 @@ enum Game: String, CaseIterable, Identifiable, Hashable {
         case .match: "Pair five words with their synonyms."
         case .guess: "Guess the word from its definition."
         case .cards: "Flip, recall, and mark what you know. Words you miss come back more often."
+        case .grammar: "Ten questions across every rule you've unlocked, each with a short explanation."
         }
     }
 }
@@ -95,4 +105,45 @@ struct WordPack: Decodable {
     struct Entry: Decodable { let w: String; let d: String; let s: [String] }
     let level: Int
     let words: [Entry]
+}
+
+/// One grammar question. `blank`: the prompt has a ___ to fill. `pick`: choose the correct sentence.
+struct GrammarItem: Codable, Hashable, Identifiable {
+    let id: String
+    let level: Int
+    let topic: String
+    let kind: String
+    let prompt: String
+    let answer: String
+    let wrong: [String]
+    let why: String
+
+    var isBlank: Bool { kind == "blank" }
+    /// Key for this item in `PlayerProgress.mastery`, kept apart from vocabulary words.
+    var masteryKey: String { "g:" + id }
+    /// The finished, correct sentence.
+    var correctSentence: String { isBlank ? prompt.replacingOccurrences(of: "___", with: answer) : answer }
+}
+
+/// Grammar questions sent by the word server for one level.
+struct GrammarPack: Decodable {
+    struct Entry: Decodable {
+        let topic: String
+        let kind: String
+        let prompt: String
+        let answer: String
+        let wrong: [String]
+        let why: String
+    }
+    let level: Int
+    let items: [Entry]
+}
+
+enum Track: String, Hashable {
+    case words, grammar
+}
+
+struct LevelUp: Equatable {
+    let track: Track
+    let level: Int
 }
